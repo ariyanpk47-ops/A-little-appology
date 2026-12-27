@@ -1,0 +1,663 @@
+/* =========================================
+   A LITTLE APOLOGY
+   PREMIUM DARK ROMANTIC DESIGN
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #08080e;
+    --surface: #12111b;
+    --purple: #a78bfa;
+    --pink: #e5b8ed;
+    --text: #f5efff;
+    --muted: #aaa3b8;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+header {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 8%;
+    border-bottom: 1px solid #ffffff0d;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.header-tag,
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--purple);
+}
+
+/* MUSIC BUTTON */
+
+.music-toggle {
+    padding: 11px 17px;
+    border: 1px solid #a78bfa66;
+    border-radius: 30px;
+    background: #171222;
+    color: #d9c2ff;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.music-toggle:hover,
+.music-toggle.playing {
+    background: #302044;
+    box-shadow: 0 0 22px #a78bfa55;
+    border-color: #c18be7;
+}
+
+/* BACKGROUND STARS */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #c4a8ff;
+    border-radius: 50%;
+    opacity: .5;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .15;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: .9;
+        transform: scale(1.5);
+    }
+}
+
+/* MAIN */
+
+main {
+    position: relative;
+    z-index: 1;
+    min-height: calc(100vh - 145px);
+}
+
+.screen {
+    display: none;
+    min-height: calc(100vh - 145px);
+    padding: 65px 20px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.screen.active {
+    display: flex;
+    animation: screenIn .8s ease;
+}
+
+@keyframes screenIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADINGS */
+
+.welcome-content,
+.signature-container,
+.celebration-content {
+    width: 100%;
+    max-width: 750px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 85px);
+    font-weight: 500;
+    line-height: 1.05;
+    margin: 25px 0;
+}
+
+h1 span,
+h2 span {
+    color: var(--purple);
+    font-style: italic;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    margin: 20px auto;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    width: 150px;
+    height: 105px;
+    position: relative;
+    margin: 55px auto 35px;
+    filter: drop-shadow(0 0 30px #9463ff55);
+    transition: transform .5s;
+    animation: floatEnvelope 3s infinite ease-in-out;
+}
+
+@keyframes floatEnvelope {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.envelope-back,
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #47316f;
+    border-radius: 7px;
+}
+
+.letter-preview {
+    position: absolute;
+    width: 115px;
+    height: 90px;
+    background: #eee1f6;
+    color: #6d479e;
+    left: 17px;
+    top: -15px;
+    font-size: 40px;
+    display: grid;
+    place-items: center;
+}
+
+.letter-preview span {
+    animation: heartBeat 1.5s infinite;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 75px solid transparent;
+    border-right: 75px solid transparent;
+    border-top: 65px solid #9472c5;
+    transform-origin: top;
+    z-index: 3;
+    transition: transform .5s;
+}
+
+.envelope-front {
+    clip-path: polygon(
+        0 0,
+        50% 65%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    background: #60418d;
+    z-index: 2;
+}
+
+/* BUTTONS */
+
+.primary-btn {
+    background: linear-gradient(120deg, #9b70e7, #c18be7);
+    border: none;
+    padding: 16px 30px;
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 1px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: .3s;
+    margin-top: 25px;
+    box-shadow: 0 0 25px #9b70e733;
+}
+
+.primary-btn:hover:not(:disabled) {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px #9b70e777;
+}
+
+.primary-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.primary-btn span {
+    margin-left: 12px;
+}
+
+.small-note {
+    color: #777185;
+    font-size: 10px;
+    margin-top: 22px;
+}
+
+/* APOLOGY LETTER */
+
+.letter-container {
+    width: 100%;
+    max-width: 680px;
+}
+
+.paper {
+    margin: 30px auto;
+    padding: 45px 50px;
+    background: #eee8e0;
+    color: #332a37;
+    text-align: left;
+    border-radius: 4px;
+    box-shadow: 0 20px 80px #0008;
+}
+
+.paper-top {
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #8d699d;
+    margin-bottom: 35px;
+}
+
+.paper h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.letter-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.final-line {
+    color: #79518c;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.letter-ending {
+    margin-top: 30px;
+    line-height: 1.8;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+}
+
+.letter-ending span {
+    color: #80559b;
+    font-style: italic;
+}
+
+/* SIGNATURE */
+
+.signature-container h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    font-weight: 500;
+    margin: 25px 0;
+}
+
+.signature-paper {
+    background: #eee8e0;
+    padding: 25px;
+    margin: 35px auto 10px;
+    border-radius: 5px;
+    max-width: 550px;
+    text-align: left;
+}
+
+.signature-heading {
+    color: #8a7195;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+#signatureCanvas {
+    display: block;
+    width: 100%;
+    height: 180px;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.signature-line {
+    height: 1px;
+    background: #b9aabb;
+}
+
+.signature-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.text-btn {
+    border: none;
+    background: transparent;
+    color: #74518d;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.signature-controls span {
+    font-size: 9px;
+    color: #8a7c8c;
+}
+
+/* HUG SCENE */
+
+.hug-scene {
+    width: 280px;
+    height: 190px;
+    margin: 35px auto 10px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.character {
+    width: 105px;
+    height: 145px;
+    position: relative;
+    animation: hug 1.8s infinite alternate ease-in-out;
+}
+
+.character-two {
+    margin-left: -18px;
+    animation-delay: .2s;
+}
+
+.head {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #f0c5a9;
+    position: absolute;
+    top: 0;
+    left: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    z-index: 2;
+}
+
+.hair {
+    position: absolute;
+    width: 80px;
+    height: 45px;
+    border-radius: 50% 50% 15% 15%;
+    background: #49302e;
+    top: -5px;
+    left: 12px;
+    z-index: 3;
+}
+
+.character-two .hair {
+    background: #211b35;
+}
+
+.body {
+    position: absolute;
+    width: 100px;
+    height: 85px;
+    top: 65px;
+    left: 2px;
+    border-radius: 35px 35px 15px 15px;
+    background: #9872c7;
+}
+
+.character-two .body {
+    background: #cf8bab;
+}
+
+.arm {
+    position: absolute;
+    height: 22px;
+    width: 95px;
+    border-radius: 20px;
+    background: #e5b59d;
+    top: 88px;
+    left: -10px;
+    transform: rotate(-25deg);
+    z-index: 4;
+}
+
+@keyframes hug {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(9px);
+    }
+}
+
+.hug-heart {
+    position: absolute;
+    top: -20px;
+    color: #e9a4d3;
+    font-size: 30px;
+    animation: heartBeat 1s infinite;
+    z-index: 5;
+}
+
+@keyframes heartBeat {
+    50% {
+        transform: scale(1.4);
+    }
+}
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+    position: absolute;
+    color: #d78bcf;
+    animation: floatingHeart 3s infinite ease-in-out;
+}
+
+.heart-one {
+    top: 15px;
+    left: 20px;
+}
+
+.heart-two {
+    top: 65px;
+    right: 10px;
+    animation-delay: .8s;
+}
+
+.heart-three {
+    bottom: 5px;
+    left: 65px;
+    animation-delay: 1.5s;
+}
+
+@keyframes floatingHeart {
+    0%, 100% {
+        opacity: .3;
+        transform: translateY(0) scale(.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-18px) scale(1.2);
+    }
+}
+
+/* CELEBRATION */
+
+.thank-you {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: #e8c8fa;
+}
+
+/* CONFETTI */
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 20;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -20px;
+    width: 9px;
+    height: 15px;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #6c6579;
+    font-size: 9px;
+    letter-spacing: 3px;
+    border-top: 1px solid #ffffff0d;
+}
+
+footer span {
+    color: #bd83e7;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 12px 5%;
+        min-height: 70px;
+    }
+
+    .header-right {
+        gap: 8px;
+    }
+
+    .header-tag {
+        display: none;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .music-toggle {
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+    .screen {
+        padding: 45px 18px;
+    }
+
+    .paper {
+        padding: 30px 22px;
+    }
+
+    .letter-text p {
+        font-size: 17px;
+    }
+
+    .signature-container h2 {
+        font-size: 43px;
+    }
+
+    #signatureCanvas {
+        height: 150px;
+    }
+
+    .signature-controls span {
+        font-size: 8px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+}
