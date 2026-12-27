@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08080e">
+
+    <meta name="description" content="A heartfelt apology, written just for you.">
+
+    <title>A Little Apology 💜</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- BACKGROUND STARS -->
+    <div class="stars" id="stars"></div>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="logo">
+            A Little <span>Apology.</span>
+        </div>
+
+        <div class="header-right">
+            <div class="header-tag">A MESSAGE FROM THE HEART</div>
+
+            <button class="music-toggle" id="musicToggle">
+                ♫ <span id="musicLabel">Music OFF</span>
+            </button>
+        </div>
+
+    </header>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="romantic-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <main>
+
+        <!-- SCREEN 1: WELCOME -->
+
+        <section class="screen active" id="welcome">
+
+            <div class="welcome-content">
+
+                <div class="eyebrow">✦ SOMETHING IMPORTANT ✦</div>
+
+                <h1>
+                    Some words are<br>
+                    <span>worth saying.</span>
+                </h1>
+
+                <p class="description">
+                    I have something to tell you.<br>
+                    Something that comes straight from my heart.
+                </p>
+
+                <div class="envelope" id="envelope">
+
+                    <div class="envelope-back"></div>
+
+                    <div class="letter-preview">
+                        <span>♥</span>
+                    </div>
+
+                    <div class="envelope-flap"></div>
+
+                    <div class="envelope-front"></div>
+
+                </div>
+
+                <button class="primary-btn" id="openLetterBtn">
+                    Open My Letter <span>→</span>
+                </button>
+
+                <p class="small-note">
+                    Take your time. There's no rush.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 2: APOLOGY LETTER -->
+
+        <section class="screen" id="letter">
+
+            <div class="letter-container">
+
+                <div class="eyebrow">✦ A LETTER FOR YOU ✦</div>
+
+                <div class="paper">
+
+                    <div class="paper-top">
+                        A LITTLE APOLOGY
+                    </div>
+
+                    <h2>Dear <span>Jana,</span></h2>
+
+                    <div class="letter-text">
+
+                        <p>
+                            I don't really know where to begin,
+                            but I know that I need to say this.
+                        </p>
+
+                        <p>
+                            I'm genuinely sorry for the moments
+                            when I hurt you, disappointed you,
+                            or made you feel like you weren't
+                            understood.
+                        </p>
+
+                        <p>
+                            Maybe I didn't choose the right words.
+                            Maybe I didn't understand your feelings
+                            the way I should have.
+                            But I never wanted you to feel unimportant.
+                        </p>
+
+                        <p>
+                            I know that saying sorry doesn't
+                            automatically make everything okay.
+                            And I'm not expecting you to forget
+                            everything just because of these words.
+                        </p>
+
+                        <p>
+                            I just want you to know that you matter.
+                            Your feelings matter.
+                            And I'm truly sorry.
+                        </p>
+
+                        <p>
+                            If there's a chance to make things better,
+                            I'd like to try — with more understanding,
+                            patience, and care.
+                        </p>
+
+                        <p class="final-line">
+                            Some people are worth making things right for.
+                            And you are one of them.
+                        </p>
+
+                    </div>
+
+                    <div class="letter-ending">
+
+                        With a sincere apology,<br>
+
+                        <span>Someone who cares.</span>
+
+                    </div>
+
+                </div>
+
+                <button class="primary-btn" id="continueBtn">
+                    Continue <span>→</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 3: SIGNATURE -->
+
+        <section class="screen" id="signature">
+
+            <div class="signature-container">
+
+                <div class="eyebrow">✦ ONE LAST THING ✦</div>
+
+                <h2>
+                    Will you accept<br>
+                    <span>my apology?</span>
+                </h2>
+
+                <p class="description">
+                    If you feel comfortable, leave your signature
+                    below. This moment is yours.
+                </p>
+
+                <div class="signature-paper">
+
+                    <div class="signature-heading">
+                        YOUR SIGNATURE
+                    </div>
+
+                    <canvas id="signatureCanvas"></canvas>
+
+                    <div class="signature-line"></div>
+
+                    <div class="signature-controls">
+
+                        <button class="text-btn" id="clearSignatureBtn">
+                            ↺ Clear signature
+                        </button>
+
+                        <span>Draw with your finger or mouse</span>
+
+                    </div>
+
+                </div>
+
+                <button class="primary-btn" id="acceptBtn" disabled>
+                    Accept My Apology 💜
+                </button>
+
+                <p class="small-note">
+                    Only if you genuinely want to.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 4: CELEBRATION -->
+
+        <section class="screen" id="celebration">
+
+            <div class="celebration-content">
+
+                <div class="eyebrow">
+                    ✦ A NEW BEGINNING ✦
+                </div>
+
+                <h1>
+                    A little more<br>
+                    <span>happiness.</span>
+                </h1>
+
+                <p class="description">
+                    Thank you for hearing me out.
+                    This means more than words can explain.
+                </p>
+
+                <!-- ANIMATED CHARACTERS -->
+
+                <div class="hug-scene">
+
+                    <div class="character character-one">
+
+                        <div class="hair"></div>
+
+                        <div class="head">😊</div>
+
+                        <div class="body"></div>
+
+                        <div class="arm"></div>
+
+                    </div>
+
+                    <div class="character character-two">
+
+                        <div class="hair"></div>
+
+                        <div class="head">🥰</div>
+
+                        <div class="body"></div>
+
+                        <div class="arm"></div>
+
+                    </div>
+
+                    <div class="hug-heart">♥</div>
+
+                    <div class="floating-heart heart-one">♥</div>
+                    <div class="floating-heart heart-two">♥</div>
+                    <div class="floating-heart heart-three">♥</div>
+
+                </div>
+
+                <h2 class="thank-you">
+                    Sending you a little hug!
+                </h2>
+
+                <p class="description">
+                    Here's to better conversations,
+                    kinder words and happier moments.
+                </p>
+
+                <button class="primary-btn" id="replayBtn">
+                    Replay Our Little Story ↺
+                </button>
+
+            </div>
+
+            <!-- CONFETTI -->
+            <div id="confetti"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        MADE WITH SINCERITY <span>♥</span>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
